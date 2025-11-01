@@ -1,0 +1,137 @@
+/* static/style.css */
+
+/* --- Global Styles --- */
+:root {
+    --primary: #007bff; /* Blue */
+    --success: #28a745; /* Green */
+    --warning: #ffc107; /* Yellow */
+    --danger: #dc3545; /* Red */
+    --dark: #343a40; /* Dark Gray */
+    --light: #f8f9fa; /* Light Gray */
+    --text-dark: #333;
+    --border-color: #dee2e6;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--light);
+    color: var(--text-dark);
+}
+
+.container {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+/* --- Navigation Bar --- */
+.navbar {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.navbar-brand {
+    font-weight: 700;
+}
+
+/* --- Card & Metrics Styles (Dashboard) --- */
+.card {
+    border: none;
+    border-radius: 8px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.card-body .fs-1 {
+    font-weight: 600;
+}
+
+/* Specific Card Colors */
+.bg-primary { background-color: var(--primary) !important; }
+.bg-success { background-color: var(--success) !important; }
+.bg-warning { background-color: #ffda6a !important; /* Lighter warning for text contrast */ }
+.bg-warning .card-title, .bg-warning .card-text { color: var(--dark) !important; }
+
+/* --- Table Styles --- */
+.table {
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.table-dark th {
+    background-color: var(--dark);
+    color: white;
+    font-weight: 600;
+    border-bottom: 3px solid var(--primary);
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) {
+    background-color: #f2f2f2;
+}
+
+/* --- Form Styles --- */
+.form-control, .form-select {
+    border-radius: 4px;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.25);
+}
+
+/* --- Button Styles --- */
+.btn {
+    border-radius: 4px;
+    padding: 8px 15px;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+/* --- Login Page Specific Styling --- */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+}
+.login-card {
+    max-width: 400px;
+    width: 100%;
+    border: none;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+.login-card .card-header {
+    border-radius: 8px 8px 0 0;
+    background-color: var(--primary);
+    padding: 20px;
+}
+
+/* --- Flash Messages --- */
+.flash-message {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    font-weight: 500;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.alert-danger, .alert-error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* Custom utility for spacing */
+.mb-4 { margin-bottom: 1.5rem !important; }
+.mt-4 { margin-top: 1.5rem !important; }

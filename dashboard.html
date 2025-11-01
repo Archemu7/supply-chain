@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1 class="mb-4">Dashboard Overview</h1>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card text-white bg-primary shadow">
+            <div class="card-body">
+                <h5 class="card-title">Total Customers</h5>
+                <p class="card-text fs-1">{{ total_customers }}</p>
+                <a href="{{ url_for('customers') }}" class="btn btn-light btn-sm">View Customers</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card text-white bg-success shadow">
+            <div class="card-body">
+                <h5 class="card-title">Total Products</h5>
+                <p class="card-text fs-1">{{ total_products }}</p>
+                <a href="{{ url_for('products') }}" class="btn btn-light btn-sm">View Products</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card text-white bg-warning shadow">
+            <div class="card-body">
+                <h5 class="card-title">Total Orders</h5>
+                <p class="card-text fs-1">{{ total_orders }}</p>
+                <a href="{{ url_for('orders') }}" class="btn btn-light btn-sm">View Orders</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Update Customer{% endblock %}
+{% block content %}
+<h1 class="mb-4">Update Customer: {{ customer[1] }}</h1>
+<form method="POST" action="{{ url_for('update_customer', id=customer[0]) }}">
+    <div class="mb-3">
+        <label for="name" class="form-label">Name</label>
+        <input type="text" class="form-control" id="name" name="name" value="{{ customer[1] }}" required>
+    </div>
+    <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" class="form-control" id="email" name="email" value="{{ customer[2] }}" required>
+    </div>
+    <div class="mb-3">
+        <label for="address" class="form-label">Address</label>
+        <textarea class="form-control" id="address" name="address" required>{{ customer[3] }}</textarea>
+    </div>
+    <button type="submit" class="btn btn-success">Update Customer</button>
+    <a href="{{ url_for('customers') }}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

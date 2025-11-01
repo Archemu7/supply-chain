@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Update Order{% endblock %}
+{% block content %}
+<h1 class="mb-4">Update Order #{{ order[0] }}</h1>
+<form method="POST" action="{{ url_for('update_order', order_id=order[0]) }}">
+    <div class="mb-3">
+        <label for="customer_id" class="form-label">Customer</label>
+        <select class="form-select" id="customer_id" name="customer_id" required>
+            {% for customer in customers %}
+            <option value="{{ customer[0] }}" {% if customer[0] == order[1] %}selected{% endif %}>
+                {{ customer[1] }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label for="product_id" class="form-label">Product</label>
+        <select class="form-select" id="product_id" name="product_id" required>
+            {% for product in products %}
+            <option value="{{ product[0] }}" {% if product[0] == order[2] %}selected{% endif %}>
+                {{ product[1] }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label for="quantity" class="form-label">Quantity</label>
+        <input type="number" class="form-control" id="quantity" name="quantity" value="{{ order[3] }}" min="1" required>
+    </div>
+    <button type="submit" class="btn btn-success">Update Order</button>
+    <a href="{{ url_for('orders') }}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}
